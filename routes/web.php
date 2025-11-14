@@ -8,6 +8,8 @@ use App\Http\Controllers\TasbihClientController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [TasbihClientController::class, 'index'])->name('client.home');
+Route::get('/category/{slug}', [TasbihClientController::class, 'showCategory'])
+    ->name('client.category.show');
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
