@@ -3,11 +3,14 @@ namespace App\Http\Controllers;
 
 use App\Models\TasbihCategory;
 use App\Models\TasbihDua;
+use App\Models\TasbihStat;
 
 class TasbihClientController extends Controller
 {
     public function index()
     {
+        TasbihStat::incrementVisits();
+
         $categories = TasbihCategory::with(['duas' => function ($q) {
             $q->where('is_active', true)
                 ->orderBy('sort_order')

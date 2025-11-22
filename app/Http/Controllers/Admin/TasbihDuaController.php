@@ -41,14 +41,14 @@ class TasbihDuaController extends Controller
             'is_active'          => ['nullable', 'boolean'],
         ]);
 
-        $data['target_count'] = $data['target_count'] ?? 0;
+        $data['target_count'] = $data['target_count'] ?? 1;
         $data['sort_order']   = $data['sort_order'] ?? 0;
         $data['is_active']    = $request->boolean('is_active');
 
         TasbihDua::create($data);
 
         return redirect()
-            ->route('admin.duas.index')
+            ->route('admin.duas.index', ['category_id' => $data['tasbih_category_id']])
             ->with('success', 'Dua created successfully.');
     }
 
@@ -66,14 +66,14 @@ class TasbihDuaController extends Controller
             'is_active'          => ['nullable', 'boolean'],
         ]);
 
-        $data['target_count'] = $data['target_count'] ?? 0;
+        $data['target_count'] = $data['target_count'] ?? 1;
         $data['sort_order']   = $data['sort_order'] ?? 0;
         $data['is_active']    = $request->boolean('is_active');
 
         $dua->update($data);
 
         return redirect()
-            ->route('admin.duas.index')
+            ->route('admin.duas.index', ['category_id' => $data['tasbih_category_id']])
             ->with('success', 'Dua updated successfully.');
     }
 

@@ -6,6 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $category->name }} - দৈনন্দিন তাসবিহ</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#007bff">
 
     <style>
         :root {
@@ -204,7 +206,7 @@
         <a href="{{ route('client.home') }}" class="back-link">← সব ক্যাটাগরি</a>
 
         <h1>{{ $category->name }}</h1>
-       
+
 
         @if ($duas->isEmpty())
             <p style="text-align:center; margin-top:30px; color:#666; font-size:0.95rem;">
@@ -416,6 +418,18 @@
         function onTouchEnd() {
             document.removeEventListener('touchmove', onTouchMove);
             document.removeEventListener('touchend', onTouchEnd);
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(function(reg) {
+                        console.log('ServiceWorker registered:', reg.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
         }
     </script>
 

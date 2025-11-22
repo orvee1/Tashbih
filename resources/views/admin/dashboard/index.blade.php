@@ -71,6 +71,24 @@
                 <span class="text-emerald-600 text-lg">🌙</span>
             </div>
         </div>
+        {{-- Total Visitors --}}
+        <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-4 flex items-center justify-between">
+            <div>
+                <p class="text-xs uppercase tracking-wide text-slate-400 font-semibold">
+                    Total Visitors
+                </p>
+                <p class="mt-1 text-2xl font-semibold text-slate-800">
+                    {{ number_format($totalVisits) }}
+                </p>
+                <p class="text-xs text-slate-400 mt-1">
+                    কতবার ক্লায়েন্ট সাইট ভিজিট হয়েছে
+                </p>
+            </div>
+            <div class="h-10 w-10 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center">
+                <span class="text-rose-500 text-lg">👥</span>
+            </div>
+        </div>
+
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

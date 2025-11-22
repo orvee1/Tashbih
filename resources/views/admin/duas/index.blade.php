@@ -45,6 +45,11 @@
             class="inline-flex items-center rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white shadow hover:bg-slate-900">
             Apply
         </button>
+
+        <a href="{{ route('admin.duas.index') }}"
+       class="inline-flex items-center rounded-lg bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 shadow hover:bg-slate-200">
+        Reset
+    </a>
     </form>
 
     {{-- Table --}}
@@ -146,7 +151,6 @@
     </div>
 
     {{-- MODAL: Create / Edit Dua --}}
-    {{-- MODAL: Create / Edit Dua --}}
     <div id="dua-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm">
         <div class="bg-white w-full max-w-4xl rounded-2xl shadow-xl border border-slate-200 max-h-[92vh] flex flex-col">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
@@ -183,7 +187,7 @@
                         <label for="dua_target_count" class="block text-sm font-medium text-slate-700">
                             Target Count (উদাহরণ: 33)
                         </label>
-                        <input type="number" id="dua_target_count" name="target_count" value="0" min="0"
+                        <input type="number" id="dua_target_count" name="target_count" value="1" min="0"
                             class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base shadow-sm focus:border-sky-500 focus:ring-sky-500">
                     </div>
                 </div>
@@ -301,7 +305,7 @@
                 methodInput.value = 'POST';
                 form.action = storeUrl;
 
-                targetInput.value = 0;
+                targetInput.value = 1;
                 sortInput.value = 0;
                 activeInput.checked = true;
             }
@@ -313,7 +317,7 @@
                 form.action = storeUrl;
 
                 categorySelect.value = '';
-                targetInput.value = 0;
+                targetInput.value = 1;
                 titleInput.value = '';
                 fajilotInput.value = '';
                 arabicInput.value = '';
@@ -333,7 +337,7 @@
                     form.action = btn.dataset.update_url;
 
                     categorySelect.value = btn.dataset.category_id || '';
-                    targetInput.value = btn.dataset.target_count || 0;
+                    targetInput.value = btn.dataset.target_count || 1;
                     titleInput.value = btn.dataset.title_dua || '';
                     fajilotInput.value = btn.dataset.fajilot || '';
                     arabicInput.value = btn.dataset.arabic_dua || '';

@@ -6,6 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>দৈনন্দিন তাসবিহ ও তাহলীল</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#007bff">
 
     <style>
         /* --- বেসিক স্টাইল --- */
@@ -100,7 +102,7 @@
 <body>
 
     <h1>আমার দৈনন্দিন তাসবিহ</h1>
-    
+
 
     <div class="container">
         @if ($categories->isEmpty())
@@ -124,7 +126,16 @@
             @endforeach
         @endif
     </div>
-
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .catch(function(error) {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
+        }
+    </script>
 </body>
 
 </html>
